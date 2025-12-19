@@ -1,0 +1,38 @@
+import time
+import random
+from telegram import Bot
+
+TOKEN = "8375736053:AAGwJVxnP71MB22_NQvkv81F9B-lbjyQupc"
+
+# Daftar channel yang akan dikirimi iklan
+CHANNELS = [
+    "@freelancerulasan",
+    # Tambah channel lain di sini
+]
+
+# Daftar pesan iklan
+MESSAGES = [
+    "Halo, saya menyediakan jasa freelance profesional. Hubungi saya untuk kerja sama!",
+    "Butuh freelancer cepat dan terpercaya? Saya siap bantu!",
+    # Tambah pesan lain di sini
+]
+
+# Interval waktu (detik)
+INTERVAL = 10  # 1 jam
+
+bot = Bot(token=TOKEN)
+
+print("Bot auto-posting dimulai...")
+
+while True:
+    message = random.choice(MESSAGES)
+
+    for channel in CHANNELS:
+        try:
+            bot.send_message(chat_id=channel, text=message)
+            print(f"Berhasil kirim ke {channel}")
+        except Exception as e:
+            print(f"Gagal kirim ke {channel}: {e}")
+
+    print(f"Tunggu {INTERVAL} detik sebelum posting berikutnya...\n")
+    time.sleep(INTERVAL)
